@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urvi's Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-red: #5e0d0d;
+            --pink-text: #ff69b4;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: url('urvi2.jpg') center/cover no-repeat fixed; /* */
+            font-family: 'Dancing Script', crossorigin;
+            overflow-x: hidden;
+        }
+
+        .page { display: none; min-height: 100vh; width: 100%; align-items: center; justify-content: center; position: relative; }
+        .active { display: flex; flex-direction: column; }
+
+        /* --- PAGE 1: ENHANCED UI --- */
+        .scrapbook-container {
+            position: relative;
+            width: 95%;
+            max-width: 500px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .main-card {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: block;
+        } /* */
+
+        /* Handwriting Text Replacement */
+        .hb-handwritten {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            text-align: center;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--pink-text);
+            /* White Stroke Effect */
+            text-shadow: 
+                -2px -2px 0 #fff,  
+                 2px -2px 0 #fff,
+                -2px  2px 0 #fff,
+                 2px  2px 0 #fff,
+                 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .sticker-17 { position: absolute; width: 25%; top: 2%; left: -8%; transform: rotate(-15deg); filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3)); z-index: 15; } /* */
+        .sticker-cat { position: absolute; width: 35%; bottom: -5%; right: -5%; filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3)); z-index: 15; } /* */
+
+        .continue-btn {
+            margin-top: 30px;
+            background: var(--dark-red);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            font-family: sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .continue-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0,0,0,0.4); background: #7a1212; }
+
+        /* --- PAGE 2: STICKERS --- */
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .flip-card { height: 240px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+        .flipped .flip-card-inner { transform: rotateY(180deg); }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .front { background: var(--dark-red); color: white; font-size: 3rem; }
+        .front::after { content: 'tap'; font-size: 1rem; margin-top: 10px; opacity: 0.7; font-family: sans-serif; }
+
+        .back { background: rgba(255, 255, 255, 0.9); transform: rotateY(180deg); padding: 15px; box-sizing: border-box; }
+        .back img { width: 100%; height: 120px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+        .back p { font-size: 0.9rem; margin: 0; color: #222; text-align: center; line-height: 1.4; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive scaling for laptops */
+        @media (min-width: 1024px) {
+            .scrapbook-container { max-width: 450px; }
+            .sticker-grid { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="p1" class="page active">
+        <div class="scrapbook-container">
+            <div class="hb-handwritten">Happy Birthday</div>
+            <img src="urvi3.png" class="sticker-17"> <img src="urvi4.jpg" class="main-card"> <img src="urvi1.png" class="sticker-cat"> </div>
+        <button class="continue-btn" onclick="showPage(2)">Continue</button>
+    </div>
+
+    <div id="p2" class="page">
+        <h1 style="color: var(--dark-red); margin-bottom: 30px;">Tap Your Gifts ✨</h1>
+        <div class="sticker-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="front">🎁</div>
+                    <div class="back">
+                        <img src="urvi5.jpg">
+                        <p>To the girl who makes 17 look like the best age ever. Stay iconic!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="front">🎁</div>
+                    <div class="back">
+                        <img src="urvi6.jpg">
+                        <p>Another year of chaos, laughter, and me being your biggest fan.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="front">🎁</div>
+                    <div class="back">
+                        <img src="urvi7.jpg">
+                        <p>I hope your day is half as amazing as you are. (And twice as much cake!)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="front">🎁</div>
+                    <div class="back">
+                        <img src="urvi8.jpg">
+                        <p>Stay weird, stay you. Happy Birthday, Urvi!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(num) {
+            document.getElementById('p1').classList.remove('active');
+            document.getElementById('p2').classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
